@@ -2,7 +2,7 @@
  * Copyright (C) 2023 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
+ * You may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
  *      https://www.apache.org/licenses/LICENSE-2.0
@@ -13,8 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.example.tiptime
 
+package com.example.tiptime  // Пакет, в котором хранится этот файл. Уникальное имя для проекта
+
+// Импортируем нужные библиотеки и функции для Android и Compose UI
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -49,88 +51,92 @@ import androidx.compose.ui.unit.dp
 import com.example.tiptime.ui.theme.TipTimeTheme
 import java.text.NumberFormat
 
+// Главная Activity — точка входа в приложение
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge()
+        enableEdgeToEdge() // Делаем так, чтобы интерфейс отображался под статусбаром и навигационной панелью
         super.onCreate(savedInstanceState)
-        setContent {
-            TipTimeTheme {
+        setContent { // Задаем содержимое экрана с помощью Jetpack Compose
+            TipTimeTheme { // Применяем тему приложения
                 Surface(
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier.fillMaxSize(), // Занимает весь экран
                 ) {
-                    TipTimeLayout()
+                    TipTimeLayout() // Основной интерфейс приложения
                 }
             }
         }
     }
 }
 
+// Основной Composable, который рисует экран с расчетом чаевых
 @Composable
 fun TipTimeLayout() {
-    var amountInput by remember { mutableStateOf("") }
+    var amountInput by remember { mutableStateOf("") } // Храним ввод пользователя (сумма счета)
 
-    val amount = amountInput.toDoubleOrNull() ?: 0.0
-    val tip = calculateTip(amount)
+    val amount = amountInput.toDoubleOrNull() ?: 0.0 // Преобразуем ввод в число, если не удалось — 0
+    val tip = calculateTip(amount) // Вычисляем чаевые
 
     Column(
         modifier = Modifier
-            .statusBarsPadding()
-            .padding(horizontal = 40.dp)
-            .verticalScroll(rememberScrollState())
-            .safeDrawingPadding(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+            .statusBarsPadding() // Отступ сверху под статусбар
+            .padding(horizontal = 40.dp) // Отступы слева и справа
+            .verticalScroll(rememberScrollState()) // Позволяет экрану скроллиться, если содержимого много
+            .safeDrawingPadding(), // Безопасный отступ для вырезов экрана
+        horizontalAlignment = Alignment.CenterHorizontally, // Центрирование по горизонтали
+        verticalArrangement = Arrangement.Center // Центрирование по вертикали
     ) {
         Text(
-            text = stringResource(R.string.calculate_tip),
+            text = stringResource(R.string.calculate_tip), // Текст "Рассчитать чаевые" из ресурсов
             modifier = Modifier
-                .padding(bottom = 16.dp, top = 40.dp)
-                .align(alignment = Alignment.Start)
+                .padding(bottom = 16.dp, top = 40.dp) // Отступ сверху и снизу
+                .align(alignment = Alignment.Start) // Выровнять по левому краю
         )
         EditNumberField(
-            value = amountInput,
-            onValueChanged = { amountInput = it },
-            modifier = Modifier.padding(bottom = 32.dp).fillMaxWidth()
+            value = amountInput, // Передаем текущее значение поля ввода
+            onValueChanged = { amountInput = it }, // Обновляем значение при вводе
+            modifier = Modifier.padding(bottom = 32.dp).fillMaxWidth() // Отступ снизу и заполняет ширину
         )
         Text(
-            text = stringResource(R.string.tip_amount, tip),
-            style = MaterialTheme.typography.displaySmall
+            text = stringResource(R.string.tip_amount, tip), // Отображаем рассчитанные чаевые
+            style = MaterialTheme.typography.displaySmall // Стиль текста
         )
-        Spacer(modifier = Modifier.height(150.dp))
+        Spacer(modifier = Modifier.height(150.dp)) // Пустое пространство внизу
     }
 }
 
+// Composable для поля ввода числа
 @Composable
 fun EditNumberField(
-    value: String,
-    onValueChanged: (String) -> Unit,
-    modifier: Modifier
+    value: String, // Текущее значение
+    onValueChanged: (String) -> Unit, // Функция для обновления значения
+    modifier: Modifier // Модификаторы интерфейса
 ) {
     TextField(
-        value = value,
-        singleLine = true,
+        value = value, // Что отображать в поле
+        singleLine = true, // Однострочное поле
         modifier = modifier,
-        onValueChange = onValueChanged,
-        label = { Text(stringResource(R.string.bill_amount)) },
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+        onValueChange = onValueChanged, // Обновление при вводе
+        label = { Text(stringResource(R.string.bill_amount)) }, // Подпись поля "Сумма счета"
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number) // Ввод только чисел
     )
 }
 
 /**
- * Calculates the tip based on the user input and format the tip amount
- * according to the local currency.
- * Example would be "$10.00".
+ * Функция для расчета чаевых
+ * @param amount сумма счета
+ * @param tipPercent процент чаевых (по умолчанию 15%)
+ * @return строка с форматированными чаевыми по локальной валюте
  */
 private fun calculateTip(amount: Double, tipPercent: Double = 15.0): String {
-    val tip = tipPercent / 100 * amount
-    return NumberFormat.getCurrencyInstance().format(tip)
+    val tip = tipPercent / 100 * amount // Вычисляем чаевые
+    return NumberFormat.getCurrencyInstance().format(tip) // Форматируем как валюту
 }
 
+// Превью для редактора, чтобы видеть экран без запуска приложения
 @Preview(showBackground = true)
 @Composable
 fun TipTimeLayoutPreview() {
     TipTimeTheme {
-        TipTimeLayout()
+        TipTimeLayout() // Показываем интерфейс в редакторе
     }
 }
-
