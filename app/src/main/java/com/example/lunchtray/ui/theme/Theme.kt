@@ -5,7 +5,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *      https://www.apache.org/licenses/LICENSE-2.0
+ * https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -99,7 +99,7 @@ private val DarkColorScheme = darkColorScheme(
 @Composable
 fun LunchTrayTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+, turned off for training purposes
+    // Динамические цвета доступны на Android 12+, но отключены для учебных целей
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
@@ -127,8 +127,8 @@ fun LunchTrayTheme(
 }
 
 /**
- * Sets up edge-to-edge for the window of this [view]. The system icon colors are set to either
- * light or dark depending on whether the [darkTheme] is enabled or not.
+ * Настраивает режим "от края до края" (edge-to-edge) для окна этого [view].
+ * Цвета системных иконок устанавливаются на светлые или темные в зависимости от того, включена ли [darkTheme].
  */
 private fun setUpEdgeToEdge(view: View, darkTheme: Boolean) {
     val window = (view.context as Activity).window
@@ -137,7 +137,7 @@ private fun setUpEdgeToEdge(view: View, darkTheme: Boolean) {
     val navigationBarColor = when {
         Build.VERSION.SDK_INT >= 29 -> Color.Transparent.toArgb()
         Build.VERSION.SDK_INT >= 26 -> Color(0xFF, 0xFF, 0xFF, 0x63).toArgb()
-        // Min sdk version for this app is 24, this block is for SDK versions 24 and 25
+        // Минимальная версия SDK для приложения — 24. Этот блок для версий SDK 24 и 25.
         else -> Color(0x00,0x00, 0x00, 0x50).toArgb()
     }
     window.navigationBarColor = navigationBarColor
